@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements_api.txt .
+RUN pip install --no-cache-dir -r requirements_api.txt
+
+COPY haystack_api_server.py .
+
+EXPOSE 8000
+
+CMD ["python", "haystack_api_server.py"]
